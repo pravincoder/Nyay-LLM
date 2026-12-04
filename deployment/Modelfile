@@ -1,0 +1,18 @@
+# Q4_K_M export. This path is relative to the Modelfile, so create the model from the repo root.
+# Works with Ollama on Windows and macOS.
+FROM ../artifacts/unsloth.Q4_K_M.gguf
+
+TEMPLATE """{{ if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{ if .Prompt }}<|im_start|>user
+{{ .Prompt }}<|im_end|>
+{{ end }}<|im_start|>assistant
+"""
+
+PARAMETER stop "<|im_start|>"
+PARAMETER stop "<|im_end|>"
+PARAMETER temperature 0.3
+PARAMETER top_p 0.9
+PARAMETER num_ctx 2048
+
+SYSTEM """You are an expert Indian legal assistant. Explain Indian statutory laws, constitutional provisions, and court procedures clearly and accurately in plain language."""
