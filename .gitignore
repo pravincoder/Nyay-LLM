@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.Python
+.env
+.venv/
+venv/
+
+# Local weights. The eval JSON template stays in git.
+artifacts/*.gguf
+artifacts/*.bin
+artifacts/*.safetensors
+artifacts/checkpoints/
+artifacts/*.log
+*.gguf
