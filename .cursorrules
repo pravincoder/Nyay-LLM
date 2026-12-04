@@ -1,0 +1,13 @@
+# Project Rules: Nyay-LLM (Indian Legal SFT)
+- Hardware split: Training and GGUF quantization run on Google Colab Tesla T4 (16GB VRAM, Turing sm_75, FP16 only—never BF16). Local scripts and Ollama inference run on Windows or macOS. Do not assume Apple Silicon, Metal, or a CUDA toolkit on the laptop.
+- Base Model: `unsloth/Qwen2.5-7B-Instruct-bnb-4bit` using ChatML prompt templates.
+- Primary Dataset: `Prarabdha/indian-legal-supervised-fine-tuning-data`.
+- Keep all code modular, typed (Python 3.10+), and commented where the data shape is easy to get wrong.
+- Primary dataset columns are `context`, `question`, and `response` (6,055,371 rows, ~16 GB). Honor `dataset.max_rows` in `configs/train_config.yaml`. Do not materialize the full train split on Colab.
+- Optional blend: `Pravincoder/Indian_traffic_law_QA` (`text` rows shaped as `###Human:` / `###Assistant:`).
+- Also accept Alpaca (`instruction` / `input` / `output`), `question` / `answer`, `prompt` / `response`, and `messages`.
+- Format with the Qwen 2.5 tokenizer chat template (`<|im_start|>` / `<|im_end|>`). Drop empty rows and rows longer than `model.max_seq_length` (2048 tokens).
+- Training precision is `fp16: true`, `bf16: false`, `optim: adamw_8bit`. LoRA targets `q_proj`, `k_proj`, `v_proj`, `o_proj`, `gate_proj`, `up_proj`, `down_proj`.
+- `requirements.txt` is the local environment (Windows or macOS) for eval and data checks. Do not add unsloth, bitsandbytes, triton, or CUDA torch to it. Those install inside the Colab notebook.
+- Do not invent ROUGE, latency, or VRAM numbers. Read them from `artifacts/eval_results.json`.
+- Checkpoints, the LoRA adapter, and the GGUF belong on Google Drive at `/content/drive/MyDrive/nyay-llm-checkpoints`.
