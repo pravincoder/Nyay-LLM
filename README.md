@@ -1,6 +1,6 @@
 # Nyay-LLM
 
-QLoRA fine-tune of Qwen 2.5 7B Instruct on Indian legal question-answer pairs. Training and the GGUF export run on a free Google Colab Tesla T4. Ollama then serves that GGUF on Windows or macOS.
+QLoRA fine-tune of Qwen 2.5 7B Instruct on Indian legal question-answer pairs. Training and the GGUF export run on a free Google Colab Tesla T4. The code stays in this repo. The Q4_K_M weights are on the Hub: [Pravincoder/nyay-llm-7b-gguf](https://huggingface.co/Pravincoder/nyay-llm-7b-gguf). Ollama serves that GGUF on Windows or macOS.
 
 This is a study aid for reading statutes, constitutional provisions, and court procedure in plain language. It is not a lawyer and it is not legal advice.
 
@@ -100,7 +100,21 @@ Hub upload of the LoRA (~160 MB) to `Pravincoder/qwen2.5-7b-indian-legal-lora` r
 
 ### 3. Local inference (Windows or macOS)
 
-Install [Ollama](https://ollama.com/download) and Python 3.10+, then from the repo root:
+The published GGUF is [Pravincoder/nyay-llm-7b-gguf](https://huggingface.co/Pravincoder/nyay-llm-7b-gguf). With [Ollama](https://ollama.com/download) installed:
+
+```bash
+ollama run hf.co/Pravincoder/nyay-llm-7b-gguf
+```
+
+To use the client in this repo, download the file into `artifacts/` (the name the Modelfile expects is `unsloth.Q4_K_M.gguf`):
+
+```bash
+huggingface-cli download Pravincoder/nyay-llm-7b-gguf Qwen2.5-7B-Instruct.Q4_K_M.gguf --local-dir artifacts
+```
+
+Then rename `artifacts/Qwen2.5-7B-Instruct.Q4_K_M.gguf` to `artifacts/unsloth.Q4_K_M.gguf`.
+
+Install Python 3.10+ and, from the repo root:
 
 ```powershell
 python -m venv .venv

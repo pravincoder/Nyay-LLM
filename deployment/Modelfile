@@ -1,5 +1,5 @@
-# Q4_K_M export. This path is relative to the Modelfile, so create the model from the repo root.
-# Works with Ollama on Windows and macOS.
+# Local file. The same weights are published at Pravincoder/nyay-llm-7b-gguf.
+# Run `ollama create` from the repo root so this relative path resolves.
 FROM ../artifacts/unsloth.Q4_K_M.gguf
 
 TEMPLATE """{{ if .System }}<|im_start|>system

@@ -10,4 +10,4 @@
 - Training precision is `fp16: true`, `bf16: false`, `optim: adamw_8bit`. LoRA targets `q_proj`, `k_proj`, `v_proj`, `o_proj`, `gate_proj`, `up_proj`, `down_proj`.
 - `requirements.txt` is the local environment (Windows or macOS) for eval and data checks. Do not add unsloth, bitsandbytes, triton, or CUDA torch to it. Those install inside the Colab notebook.
 - Do not invent ROUGE, latency, or VRAM numbers. Read them from `artifacts/eval_results.json`.
-- Checkpoints, the LoRA adapter, and the GGUF belong on Google Drive at `/content/drive/MyDrive/nyay-llm-checkpoints`.
+- Checkpoints and the LoRA adapter belong on Google Drive at `/content/drive/MyDrive/nyay-llm-checkpoints`. The published GGUF belongs on Hugging Face at `Pravincoder/nyay-llm-7b-gguf`, not in git.

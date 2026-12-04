@@ -58,4 +58,5 @@ eval:
 export:
   quantization_method: "q4_k_m"
   ollama_model_name: "nyay-legal-7b"
+  hf_gguf_repo: "Pravincoder/nyay-llm-7b-gguf"
   hf_lora_repo: "Pravincoder/qwen2.5-7b-indian-legal-lora"
