@@ -1,0 +1,24 @@
+{
+  "project": "nyay-llm-indian-legal-sft",
+  "status": "pending",
+  "note": "The Colab notebook writes this file after the 50-prompt base vs fine-tuned benchmark. Copy it from Google Drive into artifacts/eval_results.json, then run: python src/evaluate.py --markdown",
+  "hardware": null,
+  "base_model": "unsloth/Qwen2.5-7B-Instruct-bnb-4bit",
+  "adapter": null,
+  "n_eval_prompts": 50,
+  "decoding": "greedy",
+  "metrics": {
+    "base": {
+      "rougeL": null,
+      "tokens_per_sec": null,
+      "peak_vram_gb": null
+    },
+    "finetuned": {
+      "rougeL": null,
+      "tokens_per_sec": null,
+      "peak_vram_gb": null
+    }
+  },
+  "comparisons": [],
+  "generations": []
+}
