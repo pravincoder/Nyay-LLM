@@ -166,45 +166,48 @@ def run_live(
         seed=seed,
         extra_dataset_id=extra,
     )
-    generations: List[Dict[str, Any]] = []
-    tuned_scores: List[float] = []
-    tuned_speeds: List[float] = []
+
+    def score_model(model_name: str, label: str) -> tuple[list[str], list[float], list[float]]:
+        """Run one Ollama tag across every prompt before loading the other model."""
+        texts: List[str] = []
+        scores: List[float] = []
+        speeds: List[Optional[float]] = []
+        for index, pair in enumerate(pairs, start=1):
+            result = _query_ollama(model_name, pair["prompt"], num_predict)
+            text = str(result.get("response", "")).strip()
+            score = rouge_l(pair["reference"], text)
+            speed = _tokens_per_second(result)
+            texts.append(text)
+            scores.append(score)
+            speeds.append(speed)
+            print(f"[{index}/{len(pairs)}] {label} ROUGE-L={score:.3f}", flush=True)
+        return texts, scores, speeds
+
+    tuned_texts, tuned_scores, tuned_speeds = score_model(tuned_model, "nyay-legal-7b")
+    base_texts: List[str] = []
     base_scores: List[float] = []
     base_speeds: List[float] = []
+    if base_model:
+        base_texts, base_scores, base_speeds = score_model(base_model, base_model)
 
-    for index, pair in enumerate(pairs, start=1):
-        tuned = _query_ollama(tuned_model, pair["prompt"], num_predict)
-        tuned_text = str(tuned.get("response", "")).strip()
-        tuned_rouge = rouge_l(pair["reference"], tuned_text)
-        tuned_tps = _tokens_per_second(tuned)
-        tuned_scores.append(tuned_rouge)
-        if tuned_tps is not None:
-            tuned_speeds.append(tuned_tps)
-
-        row: Dict[str, Any] = {
+    generations: List[Dict[str, Any]] = []
+    for index, pair in enumerate(pairs):
+        row = {
             "prompt": pair["prompt"],
             "reference": pair["reference"],
-            "finetuned": tuned_text,
-            "finetuned_rougeL": tuned_rouge,
-            "finetuned_tokens_per_sec": tuned_tps,
+            "finetuned": tuned_texts[index],
+            "finetuned_rougeL": tuned_scores[index],
+            "finetuned_tokens_per_sec": tuned_speeds[index],
         }
         if base_model:
-            base = _query_ollama(base_model, pair["prompt"], num_predict)
-            base_text = str(base.get("response", "")).strip()
-            base_rouge = rouge_l(pair["reference"], base_text)
-            base_tps = _tokens_per_second(base)
-            base_scores.append(base_rouge)
-            if base_tps is not None:
-                base_speeds.append(base_tps)
             row.update(
                 {
-                    "base": base_text,
-                    "base_rougeL": base_rouge,
-                    "base_tokens_per_sec": base_tps,
+                    "base": base_texts[index],
+                    "base_rougeL": base_scores[index],
+                    "base_tokens_per_sec": base_speeds[index],
                 }
             )
         generations.append(row)
-        print(f"[{index}/{len(pairs)}] fine-tuned ROUGE-L={tuned_rouge:.3f}")
 
     step = max(1, len(generations) // 5) if len(generations) > 5 else 1
     comparisons = generations[::step][:5]
@@ -220,12 +223,12 @@ def run_live(
         "metrics": {
             "base": {
                 "rougeL": _mean(base_scores),
-                "tokens_per_sec": _mean(base_speeds),
+                "tokens_per_sec": _mean([speed for speed in base_speeds if speed is not None]),
                 "peak_vram_gb": None,
             },
             "finetuned": {
                 "rougeL": _mean(tuned_scores),
-                "tokens_per_sec": _mean(tuned_speeds),
+                "tokens_per_sec": _mean([speed for speed in tuned_speeds if speed is not None]),
                 "peak_vram_gb": None,
             },
         },

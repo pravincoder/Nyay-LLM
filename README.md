@@ -6,17 +6,19 @@ This is a study aid for reading statutes, constitutional provisions, and court p
 
 ## Results
 
-Numbers below stay **Pending** until the Colab notebook finishes the 50-prompt benchmark and you copy `eval_results.json` into `artifacts/`. Then run `python src/evaluate.py --markdown` and replace this block.
+Same 20 held-out prompts scored on this Windows machine, 8 December 2026. Ollama tags: `qwen2.5:7b` then `nyay-legal-7b`, each model finished all 20 before the other was loaded. Greedy decoding, up to 192 new tokens. The reference is the dataset answer. The prompt includes the source passage, so this measures grounded overlap, not open-book legal reasoning without a text.
 
-Status: `pending` · Hardware: Tesla T4 16GB · Prompts: 50
+Ollama was on CPU for this machine (`size_vram` 0 on the earlier nyay-only run). This pass does not read GPU memory. The 50-prompt T4 comparison, base with the adapter off versus the adapter on, is still the Colab notebook's job.
 
-| Metric | Base Qwen 2.5 7B | Nyay-LLM QLoRA |
+Status: `complete` · Hardware: Windows AMD64, Ollama, CPU · Prompts: 20
+
+| Metric | Base `qwen2.5:7b` | `nyay-legal-7b` |
 | --- | ---: | ---: |
-| ROUGE-L | Pending | Pending |
-| Tokens/sec | Pending | Pending |
-| Peak VRAM (GB) | Pending | Pending |
+| ROUGE-L | 0.262 | 0.705 |
+| Tokens/sec | 3.10 | 3.08 |
+| Peak VRAM (GB) | not measured (CPU) | not measured (CPU) |
 
-Five side-by-side answers land in `artifacts/eval_results.json` under `comparisons` (prompt, reference, base, fine-tuned).
+Five side-by-side answers are in `artifacts/eval_results.json` under `comparisons`. The fine-tune's higher ROUGE-L comes from shorter answers that track the reference wording. The base model often states the same point and then keeps explaining, which lowers overlap even when the substance matches the passage. Several nyay scores are high because the gold answer is a short sentence that also appears in the passage, and the model repeats it. That is overlap with the reference, not a check that a citation is real.
 
 ## Hardware
 

@@ -256,6 +256,26 @@ def load_and_prepare_datasets(
     return train_ds, val_ds
 
 
+def _load_train_prefix(dataset_id: str, scan: int) -> Dataset:
+    """Load the first train shard only, then keep `scan` rows.
+
+    `split="train[:N]"` on this corpus still fetches all 33 parquet files.
+    """
+    from huggingface_hub import list_repo_files
+
+    files = sorted(
+        path
+        for path in list_repo_files(dataset_id, repo_type="dataset")
+        if path.endswith(".parquet") and "train" in path.lower()
+    )
+    if not files:
+        return load_dataset(dataset_id, split=f"train[:{scan}]")
+    raw = load_dataset(dataset_id, data_files={"train": files[0]}, split="train")
+    if len(raw) > scan:
+        raw = raw.select(range(scan))
+    return raw
+
+
 def load_prompt_reference_pairs(
     dataset_id: str,
     n: int,
@@ -272,7 +292,7 @@ def load_prompt_reference_pairs(
     if n <= 0:
         raise ValueError("n must be positive.")
     scan = max(int(max_scan), int(n))
-    raw = load_dataset(dataset_id, split=f"train[:{scan}]")
+    raw = _load_train_prefix(dataset_id, scan)
     frames = [raw]
     if extra_dataset_id:
         frames.append(load_dataset(extra_dataset_id, split="train"))
