@@ -1,6 +1,6 @@
 # Nyay-LLM
 
-QLoRA fine-tune of Qwen 2.5 7B Instruct on Indian legal question-answer pairs. Training and the GGUF export run on a free Google Colab Tesla T4. The code stays in this repo. The Q4_K_M weights are on the Hub: [Pravincoder/nyay-llm-7b-gguf](https://huggingface.co/Pravincoder/nyay-llm-7b-gguf). Ollama serves that GGUF on Windows or macOS.
+QLoRA fine-tune of Qwen 2.5 7B Instruct on Indian legal question-answer pairs. Training and the GGUF export run on a free Google Colab Tesla T4. The code stays in this repo. The Q4_K_M weights are on the Hub: [Pravincoder/nyay-llm-7b-gguf](https://huggingface.co/Pravincoder/nyay-llm-7b-gguf). The LoRA adapter is [Pravincoder/qwen2.5-7b-indian-legal-lora](https://huggingface.co/Pravincoder/qwen2.5-7b-indian-legal-lora). Ollama serves the GGUF on Windows or macOS.
 
 This is a study aid for reading statutes, constitutional provisions, and court procedure in plain language. It is not a lawyer and it is not legal advice.
 
@@ -98,7 +98,7 @@ GGUF quantization builds llama.cpp and needs the T4 machine's CPU RAM back. Rest
 3. Run the install cell, the GPU check, and the GGUF cell.
 4. Download `unsloth.Q4_K_M.gguf` from Drive into `artifacts/unsloth.Q4_K_M.gguf`.
 
-Hub upload of the LoRA (~160 MB) to `Pravincoder/qwen2.5-7b-indian-legal-lora` runs only when `HF_TOKEN` is set in the Colab secrets. The notebook never writes a token into the repo.
+The LoRA adapter (~154 MB) is published at [Pravincoder/qwen2.5-7b-indian-legal-lora](https://huggingface.co/Pravincoder/qwen2.5-7b-indian-legal-lora). The notebook can push that repo again when `HF_TOKEN` is set in the Colab secrets. The notebook never writes a token into the repo.
 
 ### 3. Local inference (Windows or macOS)
 

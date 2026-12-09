@@ -13,3 +13,5 @@ artifacts/*.safetensors
 artifacts/checkpoints/
 artifacts/*.log
 *.gguf
+lora_adapter.zip
+lora_adapter/
